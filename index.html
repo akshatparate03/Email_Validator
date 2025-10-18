@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gmail Validator</title>
+    <link rel="shortcut icon" href="@favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" role="main">
+        <div class="panel hero" aria-labelledby="title">
+            <h1 id="title">Gmail address validator</h1>
+            <p class="lead">Enter a Gmail address. This validator enforces strict Gmail username rules and gives precise
+                error messages so even small mistakes are caught.</p>
+
+            <form id="form" novalidate>
+                <label for="email" style="font-size:13px;color:var(--muted)">Gmail address</label>
+                <div class="input-group">
+                    <input id="email" class="input" type="text" placeholder="example@gmail.com" aria-describedby="rules"
+                        autocomplete="off" />
+                    <button id="checkBtn" class="btn" type="submit">Check</button>
+                </div>
+                <div id="rules" class="rules">Rules: only <code>a-z</code>, <code>0-9</code>, <code>.</code>,
+                    <code>_</code>; must be <strong>@gmail.com</strong>; no spaces; no consecutive dots; cannot
+                    start/end with dot; <br> length 3–64 characters total.
+                </div>
+
+                <div id="status" class="status" style="display:none" role="status" aria-live="polite"></div>
+
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <button id="copyBtn" class="btn secondary" type="button">Copy</button>
+                    <button id="clearBtn" class="btn secondary" type="button">Clear</button>
+                </div>
+            </form>
+
+            <footer>Made with ❤ By Akshat Parate — Gmail Validator.</footer>
+        </div>
+
+        <div class="right">
+            <div class="card">
+                <h3 style="margin:0">Validation details</h3>
+                <p class="lead" style="margin-top:6px">Real-time hints appear as you type. <br> Press
+                    <strong>Check</strong> or type somthing to check.
+                </p>
+
+                <div style="margin-top:12px">
+                    <label style="font-size:13px;color:var(--muted)">Live validation</label>
+                    <div id="live" class="status"
+                        style="display:block;margin-top:8px;background:transparent;border:none;color:var(--muted)">Type
+                        an email to see live results.</div>
+                </div>
+
+                <div style="margin-top:12px">
+                    <h4 style="margin:0;font-size:14px;color:var(--muted)">Examples</h4>
+                    <div class="examples">
+                        <div class="example">abc@gmail.com — valid</div>
+                        <div class="example">a.b_c@gmail.com — valid</div>
+                        <div class="example">.abc@gmail.com — invalid (starts with dot)</div>
+                        <div class="example">ab..cd@gmail.com — invalid (double dot)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height:12px"></div>
+            <div class="card" style="margin-top:12px">
+                <h4 style="margin:0;font-size:14px;color:var(--muted)">About this checker</h4>
+                <p class="lead" style="margin-top:8px">This is a client-side validator. It checks formatting and domain.
+                    It does not guarantee mailbox existence.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
